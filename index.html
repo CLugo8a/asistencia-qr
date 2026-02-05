@@ -1,0 +1,18 @@
+function onScanSuccess(decodedText, decodedResult) {
+    // URL que copiaste de Google Apps Script
+    const URL_GOOGLE = "TU_URL_AQUÍ"; 
+
+    fetch(URL_GOOGLE, {
+        method: 'POST',
+        mode: 'no-cors', // Importante para Google Scripts
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: decodedText })
+    }).then(() => {
+        const cajaResultado = document.getElementById('resultado');
+        cajaResultado.style.display = 'block';
+        cajaResultado.innerHTML = `✅ Asistencia registrada: ${decodedText}`;
+        
+        // Reiniciar cámara después de 2 segundos
+        setTimeout(() => { location.reload(); }, 2000);
+    }).catch(err => alert("Error al registrar: " + err));
+}
